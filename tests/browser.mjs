@@ -171,12 +171,19 @@ try {
     // Worker termination can release a DevTools response body before it
     // can be read. Check actual request status above and fetch every
     // payload separately, including the licence and the root index.
-    for (const file of ["",...files]) {
-      const response = await page.request.get(url+file);
-      assert(response.ok(),file);
-      assert.deepEqual(await response.body(),readFileSync(root+"/"+(file||"index.html")),file);
+    assert.deepEqual([...seen].sort(), files.filter((f) => f !== "LICENSE").sort());
+    // Use the page's own networking stack for same-origin asset checks.
+    // A separate Node request client may not have the browser's routing.
+    const licence = await locator("footer a").getAttribute("href");
+    assert.equal(new URL(licence, url).href, url + "LICENSE");
+    for (const file of ["", ...files]) {
+      const bytes = await page.evaluate(async (href) => {
+        const response = await fetch(href, { cache: "no-store" });
+        if (!response.ok) throw Error("Unexpected response " + response.status);
+        return Array.from(new Uint8Array(await response.arrayBuffer()));
+      }, url + file);
+      assert.deepEqual(Buffer.from(bytes), readFileSync(root + "/" + (file || "index.html")), file);
     }
-    seen.add("LICENSE");
     assert.deepEqual([...seen].sort(), files.sort());
     await page.close();
     console.log({ width, scans, replays, errors });

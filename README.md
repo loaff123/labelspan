@@ -1,5 +1,7 @@
 # Labelspan
 
+[Open the live explorer · 在线体验](https://loaff123.github.io/labelspan/)
+
 One changed label can take the worked example from 0.743 to 0.809. Does that depend on a particular reviewer’s cell? In this case, two different single edits cross 0.8. Neither cell is indispensable.
 
 Labelspan measures how far **nominal Krippendorff’s alpha** can move when a small number of recorded labels are in doubt. Give each cell its own permitted alternatives. Inspect the exact lowest and highest defined scores, whether alpha can become undefined, and which cells every minimum-change threshold crossing must touch. The calculation updates expected disagreement as the labels change. It runs locally in a browser worker or in Node.
