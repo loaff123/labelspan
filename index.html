@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Labelspan · Nominal agreement</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="shell mast">
+        <div class="wordmark">
+          <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+            <rect width="36" height="36" rx="8" fill="#134c47" />
+            <path d="M7 11h15M12 18h17M7 25h20" stroke="#fff" stroke-width="2" />
+            <circle cx="22" cy="11" r="3" fill="#ffc380" />
+            <circle cx="12" cy="18" r="3" fill="#ffc380" />
+            <circle cx="27" cy="25" r="3" fill="#ffc380" /></svg
+          >Labelspan
+        </div>
+        <div class="actions">
+          <button id="language" type="button" lang="zh-Hans">中文</button>
+          <button id="open-json" type="button" data-t="open" aria-haspopup="dialog"></button>
+          <button id="download" type="button" class="primary" disabled>
+            <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true">
+              <path
+                d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3"
+                stroke="currentColor"
+                fill="none"
+                stroke-width="1.8"
+              /></svg
+            ><span data-t="download"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="lead">
+        <div>
+          <p class="kicker" data-t="kicker"></p>
+          <h1 data-t="title"></h1>
+          <p class="intro" data-t="intro"></p>
+        </div>
+        <div class="controls">
+          <label
+            ><span data-t="example"></span
+            ><select id="preset">
+              <option value="classic" data-t="classic"></option>
+              <option value="fork" data-t="fork"></option>
+              <option value="collapse" data-t="collapse"></option>
+              <option value="films" data-t="films"></option>
+              <option value="custom" disabled hidden data-t="custom"></option></select
+          ></label>
+          <label
+            ><span data-t="budget"></span
+            ><select id="budget"></select
+          ></label>
+        </div>
+      </div>
+      <p id="source"></p>
+      <div id="status" role="status" data-state="busy"></div>
+      <p role="alert" id="error"></p>
+      <div class="layout" id="results" hidden>
+        <section class="panel" aria-labelledby="bounds-title">
+          <div class="heading">
+            <h2 id="bounds-title" data-t="bounds"></h2>
+            <span id="baseline"></span>
+          </div>
+          <p class="hint" data-t="chartHint"></p>
+          <div id="chart"></div>
+          <div class="readout">
+            <div class="heading">
+              <h3 id="focus-title"></h3>
+              <span data-t="inspect"></span>
+            </div>
+            <div class="targets" role="group" aria-labelledby="focus-title">
+              <button id="low" type="button"></button>
+              <button id="high" type="button"></button>
+              <button id="undefined" type="button"></button>
+            </div>
+            <div id="summary" aria-live="polite"></div>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="matrix-title">
+          <div class="heading">
+            <h2 id="matrix-title" data-t="matrix"></h2>
+            <span id="dimensions"></span>
+          </div>
+          <p class="hint" data-t="matrixHint"></p>
+          <div class="legend">
+            <span><i class="marker" aria-hidden="true"></i><span data-t="openCell"></span></span>
+            <span><i class="changed" aria-hidden="true"></i><span data-t="changed"></span></span>
+            <span><i aria-hidden="true">–</i><span data-t="missing"></span></span>
+          </div>
+          <a class="skip" href="#counts" data-t="skip"></a>
+          <div class="scroll" tabindex="0" role="group" aria-labelledby="matrix-title">
+            <table id="matrix" aria-labelledby="matrix-title"></table>
+          </div>
+          <p class="foot" id="counts" tabindex="-1"></p>
+        </section>
+      </div>
+      <section class="panel" id="review" aria-labelledby="review-title" hidden>
+        <h2 id="review-title" data-t="review"></h2>
+        <p class="hint" data-t="reviewHint"></p>
+        <form id="audit-form">
+          <label
+            ><span data-t="cut"></span
+            ><input id="cut" value="4/5" maxlength="16" autocomplete="off" spellcheck="false"
+          /></label>
+          <button class="primary" id="check" type="submit" data-t="check"></button>
+          <button id="save-audit" type="button" data-t="saveAudit" hidden></button>
+        </form>
+        <p role="status" id="audit-status"></p>
+        <div id="audit-results"></div>
+      </section>
+      <aside>
+        <h2 data-t="read"></h2>
+        <p data-t="caution"></p>
+        <details>
+          <summary data-t="method"></summary>
+          <p data-t="explain"></p>
+          <p data-t="format"></p>
+        </details>
+      </aside>
+    </main>
+    <footer class="shell">
+      <span data-t="privacy"></span><a href="./LICENSE" data-t="license"></a>
+    </footer>
+    <dialog id="editor" aria-labelledby="cell-title">
+      <form id="cell-form">
+        <h2 id="cell-title"></h2>
+        <p id="original"></p>
+        <fieldset>
+          <legend data-t="allow"></legend>
+          <div id="choices"></div>
+        </fieldset>
+        <p class="hint" data-t="cellHint"></p>
+        <div class="actions">
+          <button type="button" id="close-cell" data-t="cancel"></button
+          ><button type="submit" class="primary" id="apply-cell" data-t="apply"></button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="importer" aria-labelledby="json-title">
+      <form id="json-form">
+        <h2 id="json-title" data-t="jsonTitle"></h2>
+        <p data-t="format"></p>
+        <label for="json" data-t="paste"></label>
+        <textarea
+          id="json"
+          rows="11"
+          spellcheck="false"
+          autocapitalize="off"
+          aria-describedby="json-error"
+        ></textarea>
+        <p id="json-error" role="alert"></p>
+        <div class="actions">
+          <button id="close-json" type="button" data-t="cancel"></button
+          ><button id="load-json" type="submit" class="primary" data-t="load"></button>
+        </div>
+      </form>
+    </dialog>
+    <noscript>Enable JavaScript to calculate agreement. 请启用 JavaScript 以计算一致性系数。</noscript>
+  </body>
+</html>
